@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+
+# Wrapper para Docker Compose inspirado no Laravel Sail
+
+# Definir variáveis de ambiente padrão se não existirem
+export PHP_VERSION=${PHP_VERSION:-8.3}
+export UID=$(id -u)
+export GID=$(id -g)
+export USER=${USER:-$(whoami)}
+
+# Verifica se o docker está instalado
+if ! command -v docker &> /dev/null; then
+    echo "Erro: Docker não encontrado. Por favor, instale o Docker."
+    exit 1
+fi
+
+# Detecta o comando docker compose
+if docker compose version &> /dev/null; then
+    COMPOSE="docker compose"
+elif docker-compose version &> /dev/null; then
+    COMPOSE="docker-compose"
+else
+    echo "Erro: Docker Compose não encontrado."
+    exit 1
+fi
+
+# Atalhos para comandos comuns
+case "$1" in
+    up)
+        shift
+        $COMPOSE up -d "$@"
+        ;;
+    down)
+        shift
+        $COMPOSE down "$@"
+        ;;
+    stop)
+        shift
+        $COMPOSE stop "$@"
+        ;;
+    shell)
+        shift
+        $COMPOSE exec -u $USER app bash "$@"
+        ;;
+    composer)
+        shift
+        $COMPOSE exec -u $USER app composer "$@"
+        ;;
+    artisan)
+        shift
+        $COMPOSE exec -u $USER app php artisan "$@"
+        ;;
+    test)
+        shift
+        $COMPOSE exec -u $USER app ./vendor/bin/phpunit "$@"
+        ;;
+    *)
+        $COMPOSE "$@"
+        ;;
+esac

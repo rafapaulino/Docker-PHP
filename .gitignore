@@ -1,0 +1,21 @@
+/vendor/
+
+# Se desejar versionar o composer.lock (o que geralmente não é feito em bibliotecas puras, mas pode ser útil), comente a linha abaixo.
+composer.lock
+
+# IDEs / Editores
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.bak
+
+# Arquivos de OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
