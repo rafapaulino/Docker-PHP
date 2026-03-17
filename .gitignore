@@ -10,6 +10,8 @@ composer.lock
 *.swo
 *~
 *.bak
+*.log
+*.env
 
 # Arquivos de OS
 .DS_Store

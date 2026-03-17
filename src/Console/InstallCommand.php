@@ -34,9 +34,23 @@ class InstallCommand extends Command
         // Publicar os Dockerfiles do PHP
         $this->publishDockerfiles($filesystem, $destinationPath, $output);
 
+        // Publicar o .env.example de base
+        $this->publishEnv($filesystem, $destinationPath, $output);
+
         $output->writeln('<info>Arquivos Docker instalados com sucesso!</info>');
 
         return Command::SUCCESS;
+    }
+
+    protected function publishEnv(Filesystem $filesystem, $destinationPath, OutputInterface $output)
+    {
+        $envStubPath = __DIR__ . '/../../stubs/env.stub';
+        $envTarget = $destinationPath . '/.env.example';
+
+        if ($filesystem->exists($envStubPath) && !$filesystem->exists($envTarget)) {
+            $filesystem->copy($envStubPath, $envTarget);
+            $output->writeln('<info>Arquivo .env.example publicado.</info>');
+        }
     }
 
     protected function publishDockerCompose(Filesystem $filesystem, $destinationPath, InputInterface $input, OutputInterface $output)

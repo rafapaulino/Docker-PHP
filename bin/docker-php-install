@@ -1,0 +1,13 @@
+#!/usr/bin/env php
+<?php
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Symfony\Component\Console\Application;
+use Rafapaulino\DockerPhp\Console\InstallCommand;
+
+$application = new Application('Docker PHP', '1.0.0');
+$application->add(new InstallCommand());
+
+$application->setDefaultCommand('docker-php:install', true);
+$application->run();

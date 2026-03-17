@@ -21,6 +21,7 @@
         "symfony/console": "^6.0"
     },
     "bin": [
-        "bin/docker-php"
+        "bin/docker-php",
+        "bin/docker-php-install"
     ]
 }

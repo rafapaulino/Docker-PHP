@@ -2,6 +2,13 @@
 
 # Wrapper para Docker Compose inspirado no Laravel Sail
 
+# Carregar variáveis do .env se existir
+if [ -f .env ]; then
+    set -a
+    source .env
+    set +a
+fi
+
 # Definir variáveis de ambiente padrão se não existirem
 export PHP_VERSION=${PHP_VERSION:-8.3}
 export UID=$(id -u)

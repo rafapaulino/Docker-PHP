@@ -33,7 +33,7 @@ Um ambiente Docker personalizável para desenvolvimento PHP, inspirado no Larave
     Após a instalação via Composer, execute o comando para publicar os arquivos Docker no seu projeto. Você pode especificar os serviços que deseja incluir:
 
     ```bash
-    php vendor/bin/docker-php:install --with=nginx,mysql,redis,mailpit
+    ./vendor/bin/docker-php-install --with=nginx,mysql,redis,mailpit
     ```
 
     Serviços disponíveis: `nginx`, `mysql`, `pgsql`, `redis`, `mailpit`.
